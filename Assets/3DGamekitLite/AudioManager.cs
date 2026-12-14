@@ -14,6 +14,7 @@ public class AudioManager : MonoBehaviour
      private static EventInstance combatInstance;
      
      private Coroutine combatCoroutine;
+     public EventReference gameOverStinger;
 
 
      void Awake()
@@ -81,6 +82,11 @@ private int myNumber = 7;
         yield return new WaitForSeconds(3f);
         combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
+    }
+
+    public void PlayGameOverStinger()
+    {
+        RuntimeManager.PlayOneShot(gameOverStinger);
     }
     
     private PLAYBACK_STATE GetPlaybackState(EventInstance ourEvent)
