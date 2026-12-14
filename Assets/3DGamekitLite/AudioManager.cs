@@ -3,6 +3,7 @@ using FMODUnity;
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections;
+using Gamekit3D;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
 
 public class AudioManager : MonoBehaviour
@@ -12,9 +13,17 @@ public class AudioManager : MonoBehaviour
      private bool inCombat = false;
      public EventReference combatRef;
      private static EventInstance combatInstance;
-     
      private Coroutine combatCoroutine;
+     
+     
+     
      public EventReference gameOverStinger;
+
+     public int bossStageValue;
+     public string bossParamByName;
+     public EventReference bossMusic;
+     public EventInstance BossMusicInstance;
+     
 
 
      void Awake()
@@ -29,18 +38,12 @@ public class AudioManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
          }
      }
-    
-
-private int myNumber = 7;
-    
-        
+     
         // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
-    
     {
-        AddNumberToTotal(1000);
-        //Debug.Log(myNumber);
         combatInstance = RuntimeManager.CreateInstance(combatRef);
+        BossMusicInstance = RuntimeManager.CreateInstance(bossMusic);
     }
 
     
@@ -50,15 +53,7 @@ private int myNumber = 7;
     // Update is called once per frame
     void Update()
     {
-        AddNumberToTotal(12);
-        
-    }
 
-    private void AddNumberToTotal(int numberToAdd)
-    {
-        //myNumber = 12;
-        myNumber += numberToAdd;
-        //Debug.Log(myNumber);
     }
 
     public void Combat()
@@ -88,6 +83,23 @@ private int myNumber = 7;
     {
         RuntimeManager.PlayOneShot(gameOverStinger);
     }
+
+    public void PlayBoss()
+    {
+        BossMusicInstance.start();
+        //play boss music variable
+    }
+
+    public void IncrementBossStage()
+    {
+        bossStageValue++;
+        BossMusicInstance.setParameterByName(bossParamByName, bossStageValue);
+    }
+    
+    //public void ResetBossStageValue
+    
+    
+    
     
     private PLAYBACK_STATE GetPlaybackState(EventInstance ourEvent)
     {

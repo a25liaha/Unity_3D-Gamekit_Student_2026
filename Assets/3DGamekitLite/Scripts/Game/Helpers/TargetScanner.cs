@@ -59,7 +59,9 @@ namespace Gamekit3D
 
                     if (canSee)
                     {
-                        AudioManager.Instance.Combat();
+                        if (isBoss==false) 
+                            AudioManager.Instance.Combat();
+                        
                         return PlayerController.instance; 
                     }
                 }

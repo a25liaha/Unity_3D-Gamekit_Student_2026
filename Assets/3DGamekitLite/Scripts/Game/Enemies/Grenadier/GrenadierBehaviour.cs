@@ -130,6 +130,7 @@ namespace Gamekit3D
         {
             m_EnemyController.animator.SetTrigger(hashHitParam);
             m_CoreMaterial.SetColor("_Color2", Color.red);
+            AudioManager.Instance.IncrementBossStage();
         }
 
         public void Die()
