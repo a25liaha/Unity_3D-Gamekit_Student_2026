@@ -12,6 +12,8 @@ public class AudioManager : MonoBehaviour
      
      public EventInstance MusicTheme1Instance;
      public EventReference MusicTheme1Reference;
+     public EventInstance MusicTheme2Instance;
+     public EventReference MusicTheme2Reference;
      
      private bool inCombat = false;
      //public EventReference combatRef;
@@ -43,6 +45,7 @@ public class AudioManager : MonoBehaviour
          }
          
          MusicTheme1Instance = RuntimeManager.CreateInstance(MusicTheme1Reference);
+         MusicTheme2Instance = RuntimeManager.CreateInstance(MusicTheme2Reference);
      }
      
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -64,9 +67,11 @@ public class AudioManager : MonoBehaviour
 
     }
 
-    public void PlayMusic()
+    public void PlayMusic(int musicTheme)
     {
-        RuntimeManager.CreateInstance(MusicTheme1Reference);
+        Debug.Log(musicTheme);
+        
+        //MusicTheme2Instance.start();
         /*if (inCombat = true)
         {
             MusicTheme1Instance.stop(STOP_MODE.ALLOWFADEOUT);

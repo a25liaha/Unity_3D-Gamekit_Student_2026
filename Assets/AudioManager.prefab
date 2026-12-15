@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8718521635869311388
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8687336225516707023}
+  - component: {fileID: 968945394528571936}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8687336225516707023
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8718521635869311388}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5, y: -3.5, z: -5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &968945394528571936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8718521635869311388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4b78acbf35664c7d9eefc2bf8119faa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  MusicTheme1Reference:
+    Guid:
+      Data1: 621868742
+      Data2: 1283017478
+      Data3: 961585069
+      Data4: 1976014888
+    Path: event:/Music/MusicTheme1
+  MusicTheme2Reference:
+    Guid:
+      Data1: -1980749447
+      Data2: 1326098427
+      Data3: -1837392747
+      Data4: -2007726201
+    Path: event:/Music/MusicTheme2
+  combatParam: Combat
+  gameOverStinger:
+    Guid:
+      Data1: -535571615
+      Data2: 1313984003
+      Data3: -636657490
+      Data4: 75144667
+    Path: event:/Stingers/GameOver
+  bossStageValue: 0
+  bossParamByName: 
+  bossMusic:
+    Guid:
+      Data1: 969632225
+      Data2: 1249718135
+      Data3: 1798342791
+      Data4: 1155592842
+    Path: event:/Music/Bossmusic

@@ -10,14 +10,15 @@ public class AudioTrigger : MonoBehaviour
     public EventInstance eventInstance;
     public EventReference eventReference;
 
-    public int number = 0; 
+    public int musicTheme = 0; 
 
 
 // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //eventInstance = RuntimeManager.CreateInstance(eventReference);
-        AudioManager.Instance.MusicTheme1Instance.start(); 
+        //AudioManager.Instance.MusicTheme1Instance.start();
+        //AudioManager.Instance.MusicTheme2Instance.start();
     }
 
     // Update is called once per frame
@@ -28,7 +29,11 @@ public class AudioTrigger : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        AudioManager.Instance.MusicTheme1Instance.setParameterByName("Progression", 1);
+        AudioManager.Instance.PlayMusic(musicTheme);
+    }
+        
+        //AudioManager.Instance.MusicTheme1Instance.setParameterByName("Progression", 1);
+        //AudioManager.Instance.MusicTheme2Instance.start();
 
         //Debug.Log("AudioTrigger OnTriggerEnter");
         //eventInstance.start();
@@ -46,4 +51,4 @@ public class AudioTrigger : MonoBehaviour
         }*/
 
     }
-}
+
