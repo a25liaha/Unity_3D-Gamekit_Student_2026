@@ -28,7 +28,7 @@ public class AudioTrigger : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        AudioManager.Instance.MusicTheme1Instance.setParameterByName("Parameter 1", 1);
+        AudioManager.Instance.MusicTheme1Instance.setParameterByName("Progression", 1);
 
         //Debug.Log("AudioTrigger OnTriggerEnter");
         //eventInstance.start();

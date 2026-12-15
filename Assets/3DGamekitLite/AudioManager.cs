@@ -79,7 +79,7 @@ public class AudioManager : MonoBehaviour
         {
            inCombat = true;
            //EventInstance combatEvent = RuntimeManager.CreateInstance(combatParam);
-           //combatEvent.setParameterByName("Combat 1", 1);
+           RuntimeManager.StudioSystem.setParameterByName(combatParam, 1);
            //combatInstance.start();
            combatCoroutine = StartCoroutine(CombatCoroutine());
         }
@@ -96,6 +96,7 @@ public class AudioManager : MonoBehaviour
         yield return new WaitForSeconds(3f);
         //combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
+        RuntimeManager.StudioSystem.setParameterByName(combatParam, 0);
     }
 
     public void PlayGameOverStinger()
