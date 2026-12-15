@@ -16,23 +16,25 @@ public class AudioTrigger : MonoBehaviour
 // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        eventInstance = RuntimeManager.CreateInstance(eventReference);
-        
+        //eventInstance = RuntimeManager.CreateInstance(eventReference);
+        AudioManager.Instance.MusicTheme1Instance.start(); 
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        //.setParameterByName("Parameter 1", 1);
     }
     
     private void OnTriggerEnter(Collider other)
     {
+        AudioManager.Instance.MusicTheme1Instance.setParameterByName("Parameter 1", 1);
+
         //Debug.Log("AudioTrigger OnTriggerEnter");
         //eventInstance.start();
-        
-        
-        if (number == 0)
+
+
+        /*if (number == 0)
         {
             eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
             Debug.Log("Stop OnTriggerEnter");
@@ -41,7 +43,7 @@ public class AudioTrigger : MonoBehaviour
         {
             eventInstance.start();
             Debug.Log("start OnTriggerEnter");
-        }
-        
+        }*/
+
     }
 }

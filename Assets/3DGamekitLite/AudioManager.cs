@@ -10,9 +10,13 @@ public class AudioManager : MonoBehaviour
 {
      public static AudioManager Instance;
      
+     public EventInstance MusicTheme1Instance;
+     public EventReference MusicTheme1Reference;
+     
      private bool inCombat = false;
-     public EventReference combatRef;
-     private static EventInstance combatInstance;
+     //public EventReference combatRef;
+     //private static EventInstance combatInstance;
+     [ParamRef] public string combatParam;
      private Coroutine combatCoroutine;
      
      
@@ -37,12 +41,16 @@ public class AudioManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(gameObject);
          }
+         
+         MusicTheme1Instance = RuntimeManager.CreateInstance(MusicTheme1Reference);
      }
      
         // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        combatInstance = RuntimeManager.CreateInstance(combatRef);
+        
+        //MusicTheme1Instance.start();
+        //combatInstance = RuntimeManager.CreateInstance(combatRef);
         BossMusicInstance = RuntimeManager.CreateInstance(bossMusic);
     }
 
@@ -56,12 +64,23 @@ public class AudioManager : MonoBehaviour
 
     }
 
+    public void PlayMusic()
+    {
+        RuntimeManager.CreateInstance(MusicTheme1Reference);
+        /*if (inCombat = true)
+        {
+            MusicTheme1Instance.stop(STOP_MODE.ALLOWFADEOUT);
+        }*/
+    }
+
     public void Combat()
     {
         if (inCombat == false)
         {
            inCombat = true;
-           combatInstance.start();
+           //EventInstance combatEvent = RuntimeManager.CreateInstance(combatParam);
+           //combatEvent.setParameterByName("Combat 1", 1);
+           //combatInstance.start();
            combatCoroutine = StartCoroutine(CombatCoroutine());
         }
         else
@@ -75,7 +94,7 @@ public class AudioManager : MonoBehaviour
     private IEnumerator CombatCoroutine()
     {
         yield return new WaitForSeconds(3f);
-        combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
+        //combatInstance.stop(STOP_MODE.ALLOWFADEOUT);
         inCombat = false;
     }
 
