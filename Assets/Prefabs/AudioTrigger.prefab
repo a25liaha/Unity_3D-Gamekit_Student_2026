@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 631934023152487080}
   - component: {fileID: 3202271265244641950}
   m_Layer: 28
-  m_Name: GameObject
+  m_Name: AudioTrigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,8 +68,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioTrigger
   eventReference:
     Guid:
-      Data1: 621868742
-      Data2: 1283017478
-      Data3: 961585069
-      Data4: 1976014888
-    Path: event:/MusicTheme2
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  musicTheme: 0
